@@ -53,4 +53,4 @@ A modern, mobile-responsive web application designed for **Mena's Cakes** to str
 
 *Handcrafted with ❤️ for **Mena's Cakes***
 *Signed,*
-**Antigravity AI Developer**
+**Kailasa Initiative Developer**
