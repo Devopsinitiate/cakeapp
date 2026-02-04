@@ -35,7 +35,7 @@ A modern, mobile-responsive web application designed for **Mena's Cakes** to str
    ```env
    SECRET_KEY='your-secret-key'
    DEBUG=True
-   WHATSAPP_BUSINESS_NUMBER='2348024556963'
+   WHATSAPP_BUSINESS_NUMBER=''
    ```
 
 3. **Install Dependencies**:
