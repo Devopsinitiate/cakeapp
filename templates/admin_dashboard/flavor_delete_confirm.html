@@ -1,0 +1,36 @@
+{% extends 'admin_dashboard/base.html' %}
+
+{% block title %}Delete Flavor{% endblock %}
+{% block page_title %}Delete Flavor{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-8">
+        <div class="text-center mb-6">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                <span class="text-2xl">⚠️</span>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900">Delete Flavor</h3>
+            <p class="mt-2 text-sm text-gray-500">
+                Are you sure you want to delete this flavor? Products using this flavor will need to be updated.
+            </p>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-4 mb-6 text-center">
+            <span class="text-3xl mb-2 block">🎨</span>
+            <h4 class="font-bold text-gray-900 text-lg">{{ flavor.name }}</h4>
+        </div>
+
+        <form method="post" class="flex justify-end space-x-4">
+            {% csrf_token %}
+            <a href="{% url 'admin_dashboard:flavor_list' %}"
+                class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                Cancel
+            </a>
+            <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                Yes, Delete Flavor
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

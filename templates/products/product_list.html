@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Cakes - Mena's Cakes{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Our Delicious Cakes</h1>
+
+        <!-- Category Filter -->
+        <div class="mb-8 flex flex-wrap gap-4">
+            <a href="{% url 'product_list' %}"
+                class="px-6 py-2 rounded-full {% if not selected_category %}bg-pink-600 text-white{% else %}bg-white text-gray-700 hover:bg-pink-50{% endif %} transition">
+                All Cakes
+            </a>
+            {% for value, label in categories %}
+            <a href="?category={{ value }}"
+                class="px-6 py-2 rounded-full {% if selected_category == value %}bg-pink-600 text-white{% else %}bg-white text-gray-700 hover:bg-pink-50{% endif %} transition">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for product in products %}
+            <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-64 object-cover">
+                {% else %}
+                <div class="w-full h-64 bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center">
+                    <span class="text-6xl">🎂</span>
+                </div>
+                {% endif %}
+
+                <div class="p-6">
+                    <div class="text-sm text-pink-600 font-semibold mb-2">{{ product.get_category_display }}</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ product.name }}</h3>
+                    <p class="text-gray-600 mb-4">{{ product.description|truncatewords:15 }}</p>
+
+                    <div class="mb-4">
+                        <span class="text-sm text-gray-500">Available flavors:</span>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            {% for flavor in product.available_flavors.all %}
+                            <span class="px-3 py-1 bg-pink-100 text-pink-800 text-xs rounded-full">{{ flavor.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-600">₦{{ product.base_price }}</span>
+                        <a href="{% url 'product_detail' product.id %}"
+                            class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition">
+                            Order Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-3 text-center py-12">
+                <p class="text-xl text-gray-600">No cakes available in this category.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

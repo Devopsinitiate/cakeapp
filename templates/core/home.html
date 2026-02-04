@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-gradient py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+                Welcome to Mena's Cakes
+            </h1>
+            <p class="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
+                Delicious homemade cakes baked with love for every special occasion.
+                From cupcakes to celebration cakes, we make your moments sweeter.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'product_list' %}"
+                    class="bg-pink-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-pink-700 transition shadow-lg">
+                    View Our Cakes
+                </a>
+                <a href="{% url 'create_order' %}"
+                    class="bg-white text-pink-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-50 transition shadow-lg border-2 border-pink-600">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-6">
+                <div class="text-5xl mb-4">🧁</div>
+                <h3 class="text-xl font-semibold mb-2">Fresh Ingredients</h3>
+                <p class="text-gray-600">We use only the finest ingredients to create our delicious cakes</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-5xl mb-4">💝</div>
+                <h3 class="text-xl font-semibold mb-2">Made with Love</h3>
+                <p class="text-gray-600">Every cake is baked with care and attention to detail</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-5xl mb-4">🚚</div>
+                <h3 class="text-xl font-semibold mb-2">Easy Ordering</h3>
+                <p class="text-gray-600">Order online and confirm delivery via WhatsApp</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Our Delicious Cakes</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for product in featured_products %}
+            <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-64 object-cover">
+                {% else %}
+                <div class="w-full h-64 bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center">
+                    <span class="text-6xl">🎂</span>
+                </div>
+                {% endif %}
+
+                <div class="p-6">
+                    <div class="text-sm text-pink-600 font-semibold mb-2">{{ product.get_category_display }}</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ product.name }}</h3>
+                    <p class="text-gray-600 mb-4">{{ product.description|truncatewords:15 }}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-600">₦{{ product.base_price }}</span>
+                        <a href="{% url 'product_detail' product.id %}"
+                            class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition">
+                            Order Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'product_list' %}"
+                class="bg-pink-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-pink-700 transition inline-block">
+                View All Cakes
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Flavors Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Available Flavors</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-8 bg-gradient-to-br from-red-50 to-red-100 rounded-lg">
+                <div class="text-5xl mb-4">❤️</div>
+                <h3 class="text-2xl font-bold mb-2">Red Velvet</h3>
+                <p class="text-gray-700">Rich, smooth, and irresistibly delicious</p>
+            </div>
+            <div class="text-center p-8 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg">
+                <div class="text-5xl mb-4">🍦</div>
+                <h3 class="text-2xl font-bold mb-2">Vanilla</h3>
+                <p class="text-gray-700">Classic flavor that never goes out of style</p>
+            </div>
+            <div class="text-center p-8 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg">
+                <div class="text-5xl mb-4">🍫</div>
+                <h3 class="text-2xl font-bold mb-2">Chocolate</h3>
+                <p class="text-gray-700">Deep, rich chocolate for true chocolate lovers</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-pink-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold mb-6">Ready to Order Your Perfect Cake?</h2>
+        <p class="text-xl mb-8">Browse our selection and place your order today. We'll confirm via WhatsApp!</p>
+        <a href="{% url 'product_list' %}"
+            class="bg-white text-pink-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition inline-block shadow-lg">
+            Start Your Order
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'admin_dashboard/base.html' %}
+
+{% block title %}Delete Product{% endblock %}
+{% block page_title %}Delete Product{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-8">
+        <div class="text-center mb-6">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                <span class="text-2xl">⚠️</span>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900">Delete Product</h3>
+            <p class="mt-2 text-sm text-gray-500">
+                Are you sure you want to delete this product? This action cannot be undone.
+            </p>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-4 mb-6">
+            <div class="flex items-center">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="h-20 w-20 rounded object-cover mr-4">
+                {% else %}
+                <div class="h-20 w-20 bg-gray-200 rounded mr-4 flex items-center justify-center">
+                    <span class="text-3xl">🍰</span>
+                </div>
+                {% endif %}
+                <div>
+                    <h4 class="font-bold text-gray-900">{{ product.name }}</h4>
+                    <p class="text-sm text-gray-600">{{ product.get_category_display }}</p>
+                    <p class="text-sm text-gray-600">₦{{ product.base_price }}</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="post" class="flex justify-end space-x-4">
+            {% csrf_token %}
+            <a href="{% url 'admin_dashboard:product_list' %}"
+                class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                Cancel
+            </a>
+            <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                Yes, Delete Product
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
