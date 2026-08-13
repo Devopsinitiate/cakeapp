@@ -104,12 +104,30 @@
             <div class="mb-4">
                 <span class="inline-block px-3 py-1 text-sm rounded-full font-semibold w-full text-center
                     {% if order.status == 'pending' %}bg-yellow-100 text-yellow-800
+                    {% elif order.status == 'paid' %}bg-emerald-100 text-emerald-800
                     {% elif order.status == 'processing' %}bg-blue-100 text-blue-800
                     {% elif order.status == 'completed' %}bg-green-100 text-green-800
                     {% elif order.status == 'cancelled' %}bg-red-100 text-red-800{% endif %}">
                     {{ order.get_status_display }}
                 </span>
             </div>
+
+            {% if order.status == 'pending' %}
+            <!-- Approve Payment -->
+            <div class="p-4 rounded-lg mb-4 bg-yellow-50 border border-yellow-200">
+                <h4 class="font-semibold text-yellow-800 text-sm mb-1">Awaiting Payment</h4>
+                <p class="text-xs text-yellow-700 mb-3">
+                    Confirm the customer's transfer, then approve the payment to begin the order.
+                </p>
+                <form method="post" action="{% url 'admin_dashboard:order_approve_payment' order.pk %}">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="w-full bg-emerald-600 text-white py-2.5 rounded-lg hover:bg-emerald-700 transition font-semibold text-sm">
+                        ✓ Approve Payment
+                    </button>
+                </form>
+            </div>
+            {% endif %}
 
             <form method="post" class="space-y-3">
                 {% csrf_token %}

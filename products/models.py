@@ -27,6 +27,10 @@ class Product(models.Model):
     image = models.ImageField(upload_to='products/', blank=True, null=True)
     available_flavors = models.ManyToManyField(Flavor)
     is_active = models.BooleanField(default=True)
+    is_featured = models.BooleanField(
+        default=False,
+        help_text='Featured products are highlighted on the homepage.'
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

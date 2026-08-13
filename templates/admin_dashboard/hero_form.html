@@ -1,0 +1,89 @@
+{% extends 'admin_dashboard/base.html' %}
+
+{% block title %}{{ action }} Hero Banner{% endblock %}
+{% block page_title %}{{ action }} Hero Banner{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-8">
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <!-- Image -->
+            <div>
+                <label for="{{ form.image.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Hero Image *
+                </label>
+                {{ form.image }}
+                {% if banner.image %}
+                <div class="mt-3">
+                    <img src="{{ banner.image.url }}" alt="{{ banner.headline }}"
+                        class="h-40 w-full object-cover rounded-lg border border-gray-200">
+                </div>
+                {% endif %}
+                {% if form.image.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.image.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Badge Text -->
+            <div>
+                <label for="{{ form.badge_text.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Badge Text
+                </label>
+                {{ form.badge_text }}
+                {% if form.badge_text.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.badge_text.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Headline -->
+            <div>
+                <label for="{{ form.headline.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Headline *
+                </label>
+                {{ form.headline }}
+                {% if form.headline.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.headline.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Subtext -->
+            <div>
+                <label for="{{ form.subtext.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Subtext
+                </label>
+                {{ form.subtext }}
+                {% if form.subtext.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.subtext.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Is Active -->
+            <div class="flex items-center">
+                {{ form.is_active }}
+                <label for="{{ form.is_active.id_for_label }}" class="ml-2 text-sm font-medium text-gray-700">
+                    Banner is active (shown on homepage)
+                </label>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex justify-end space-x-4 pt-4 border-t">
+                <a href="{% url 'admin_dashboard:hero_list' %}"
+                    class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                    Cancel
+                </a>
+                <button type="submit" class="px-6 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition">
+                    {{ action }} Banner
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -24,8 +24,16 @@ urlpatterns = [
     path('flavors/create/', views.flavor_create, name='flavor_create'),
     path('flavors/<int:pk>/edit/', views.flavor_edit, name='flavor_edit'),
     path('flavors/<int:pk>/delete/', views.flavor_delete, name='flavor_delete'),
+
+    # Hero Banner
+    path('banners/', views.hero_list, name='hero_list'),
+    path('banners/create/', views.hero_create, name='hero_create'),
+    path('banners/<int:pk>/edit/', views.hero_edit, name='hero_edit'),
+    path('banners/<int:pk>/delete/', views.hero_delete, name='hero_delete'),
+    path('banners/<int:pk>/toggle-active/', views.hero_toggle_active, name='hero_toggle_active'),
     
     # Orders
     path('orders/', views.order_list, name='order_list'),
     path('orders/<int:pk>/', views.order_detail, name='order_detail'),
+    path('orders/<int:pk>/approve/', views.order_approve_payment, name='order_approve_payment'),
 ]

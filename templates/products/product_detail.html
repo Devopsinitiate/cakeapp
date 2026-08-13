@@ -3,81 +3,94 @@
 {% block title %}{{ product.name }} - Mena's Cakes{% endblock %}
 
 {% block content %}
-<section class="py-12 bg-gray-50">
+<section class="pt-32 pb-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Product Image -->
-                <div>
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-sm mb-10" data-reveal>
+            <a href="{% url 'home' %}" class="text-muted hover:text-[var(--pink)] transition">Home</a>
+            <span class="text-muted">/</span>
+            <a href="{% url 'product_list' %}" class="text-muted hover:text-[var(--pink)] transition">Cakes</a>
+            <span class="text-muted">/</span>
+            <span class="text-white font-medium">{{ product.name }}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <!-- Product Image -->
+            <div class="glass p-3" data-reveal="left">
+                <div class="card-media !aspect-square rounded-2xl">
                     {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
                     {% else %}
-                    <div
-                        class="w-full h-full bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center">
-                        <span class="text-9xl">🎂</span>
-                    </div>
+                    <div class="placeholder-media !text-8xl"><span>🎂</span></div>
+                    {% endif %}
+                    <span class="card-badge">{{ product.get_category_display }}</span>
+                    {% if product.is_featured %}
+                    <span class="card-badge card-badge-feature">★ Featured</span>
                     {% endif %}
                 </div>
+            </div>
 
-                <!-- Product Details -->
-                <div class="p-8">
-                    <div class="text-sm text-pink-600 font-semibold mb-2">{{ product.get_category_display }}</div>
-                    <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ product.name }}</h1>
-                    <p class="text-gray-600 mb-6 text-lg">{{ product.description }}</p>
+            <!-- Product Details -->
+            <div data-reveal="right">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="eyebrow">{{ product.get_category_display }}</span>
+                </div>
+                <h1 class="font-display text-4xl md:text-5xl text-white mb-4">{{ product.name }}</h1>
+                <p class="text-muted text-lg mb-6 leading-relaxed">{{ product.description }}</p>
 
-                    <div class="mb-6">
-                        <span class="text-3xl font-bold text-pink-600">₦{{ product.base_price }}</span>
+                <div class="flex items-end gap-4 mb-8">
+                    <span class="text-xs text-muted pb-2">Starting at</span>
+                    <span class="font-display text-5xl font-bold text-gradient-gold">₦{{ product.base_price }}</span>
+                </div>
+
+                <!-- Order Form -->
+                <form method="post" action="{% url 'add_to_cart' product.id %}" class="glass p-8 space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Flavor Selection -->
+                    <div>
+                        <label for="flavor" class="dk-label">Select Flavor *</label>
+                        <select name="flavor" id="flavor" required class="dk-field">
+                            <option value="">Choose a flavor</option>
+                            {% for flavor in product.available_flavors.all %}
+                            <option value="{{ flavor.id }}">{{ flavor.name }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
 
-                    <!-- Order Form -->
-                    <form method="post" action="{% url 'add_to_cart' product.id %}" class="space-y-6">
-                        {% csrf_token %}
+                    <!-- Size (for certain categories) -->
+                    {% if product.category == 'large_cakes' %}
+                    <div>
+                        <label for="size" class="dk-label">Cake Size</label>
+                        <select name="size" id="size" class="dk-field">
+                            <option value="8 inches">8 inches</option>
+                            <option value="10 inches">10 inches</option>
+                            <option value="12 inches">12 inches</option>
+                        </select>
+                    </div>
+                    {% endif %}
 
-                        <!-- Flavor Selection -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Select Flavor *</label>
-                            <select name="flavor" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
-                                <option value="">Choose a flavor</option>
-                                {% for flavor in product.available_flavors.all %}
-                                <option value="{{ flavor.id }}">{{ flavor.name }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
+                    <!-- Quantity -->
+                    <div>
+                        <label for="quantity" class="dk-label">Quantity *</label>
+                        <input type="number" name="quantity" id="quantity" value="1" min="1" required class="dk-field">
+                    </div>
 
-                        <!-- Size (for certain categories) -->
-                        {% if product.category == 'large_cakes' %}
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Cake Size</label>
-                            <select name="size"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
-                                <option value="8 inches">8 inches</option>
-                                <option value="10 inches">10 inches</option>
-                                <option value="12 inches">12 inches</option>
-                            </select>
-                        </div>
-                        {% endif %}
+                    <!-- Special Instructions -->
+                    <div>
+                        <label for="instructions" class="dk-label">Special Instructions</label>
+                        <textarea name="instructions" id="instructions" rows="3"
+                            placeholder="e.g. 'Happy Birthday Sarah!'" class="dk-field"></textarea>
+                    </div>
 
-                        <!-- Quantity -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Quantity *</label>
-                            <input type="number" name="quantity" value="1" min="1" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
-                        </div>
-
-                        <!-- Special Instructions -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Special Instructions</label>
-                            <textarea name="instructions" rows="3" placeholder="e.g., 'Happy Birthday Sarah!'"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
-                        </div>
-
-                        <button type="submit"
-                            class="w-full bg-pink-600 text-white py-4 rounded-lg text-lg font-semibold hover:bg-pink-700 transition shadow-lg">
-                            Add to Cart & Continue
-                        </button>
-                    </form>
-                </div>
+                    <button type="submit" class="btn-neon w-full !py-4 !text-lg">
+                        Add to Cart & Continue
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </button>
+                    <p class="text-xs text-muted text-center">Your order is confirmed with us via WhatsApp.</p>
+                </form>
             </div>
         </div>
     </div>

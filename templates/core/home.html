@@ -1,129 +1,197 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mena's Cakes - Futuristic Homemade Cakes{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-gradient py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
-            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-                Welcome to Mena's Cakes
+
+<!-- ===== HERO ===== -->
+<section class="hero pt-20">
+    <div class="hero-bg">
+        {% if banner and banner.image %}
+        <img src="{{ banner.image.url }}" alt="{{ banner.headline }}">
+        {% else %}
+        <img src="{% static 'images/hero-default.svg' %}" alt="Mena's Cakes">
+        {% endif %}
+    </div>
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 md:py-36 w-full">
+        <div class="max-w-3xl">
+            <span class="eyebrow inline-flex items-center gap-2 mb-6"
+                data-reveal>{{ banner.badge_text|default:"Artisan Cake Studio" }}</span>
+            <h1 class="font-display text-5xl md:text-7xl font-bold text-white leading-[1.05] mb-8"
+                data-reveal style="transition-delay: 80ms;">
+                {{ banner.headline|default:"Welcome to Mena's Cakes" }}
             </h1>
-            <p class="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-                Delicious homemade cakes baked with love for every special occasion.
-                From cupcakes to celebration cakes, we make your moments sweeter.
+            <p class="text-lg md:text-2xl text-muted max-w-2xl mb-10" data-reveal style="transition-delay: 160ms;">
+                {{ banner.subtext|default:"Handcrafted cakes baked with love for every special occasion. From cupcakes to celebration cakes." }}
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{% url 'product_list' %}"
-                    class="bg-pink-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-pink-700 transition shadow-lg">
-                    View Our Cakes
+            <div class="flex flex-col sm:flex-row gap-4" data-reveal style="transition-delay: 240ms;">
+                <a href="{% url 'product_list' %}" class="btn-neon text-base">
+                    Explore Our Cakes
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
                 </a>
-                <a href="{% url 'create_order' %}"
-                    class="bg-white text-pink-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-50 transition shadow-lg border-2 border-pink-600">
-                    Order Now
+                <a href="{% url 'create_order' %}" class="btn-glass text-base">
+                    Custom Order
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+        <span class="mouse"></span>
+        Scroll
+    </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee py-7 border-y border-white/5 mt-4">
+    <div class="marquee-track">
+        {% for word in marquee_words %}
+        <span><b>✦</b> {{ word }}</span>
+        {% endfor %}
+        {% for word in marquee_words %}
+        <span><b>✦</b> {{ word }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="eyebrow" data-reveal>Why Choose Us</span>
+            <h2 class="font-display text-4xl md:text-5xl text-white mt-4" data-reveal>
+                Baked to <span class="text-gradient">Perfection</span>
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass p-8 ring-glow" data-reveal>
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-6" style="background: linear-gradient(135deg, rgba(255,46,154,.25), rgba(139,92,246,.2));">🧁</div>
+                <h3 class="font-display text-xl text-white mb-3">Fresh Ingredients</h3>
+                <p class="text-muted text-sm">We use only the finest ingredients to create our delicious cakes.</p>
+            </div>
+            <div class="glass p-8 ring-glow" data-reveal style="transition-delay: 100ms;">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-6" style="background: linear-gradient(135deg, rgba(245,194,107,.25), rgba(255,46,154,.2));">💝</div>
+                <h3 class="font-display text-xl text-white mb-3">Made with Love</h3>
+                <p class="text-muted text-sm">Every cake is baked with care and attention to detail.</p>
+            </div>
+            <div class="glass p-8 ring-glow" data-reveal style="transition-delay: 200ms;">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-6" style="background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(192,38,211,.2));">🚚</div>
+                <h3 class="font-display text-xl text-white mb-3">Easy Ordering</h3>
+                <p class="text-muted text-sm">Order online and confirm delivery via WhatsApp.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Features Section -->
-<section class="py-16 bg-white">
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="text-center p-6">
-                <div class="text-5xl mb-4">🧁</div>
-                <h3 class="text-xl font-semibold mb-2">Fresh Ingredients</h3>
-                <p class="text-gray-600">We use only the finest ingredients to create our delicious cakes</p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="eyebrow" data-reveal>Signature Selection</span>
+                <h2 class="font-display text-4xl md:text-5xl text-white mt-4" data-reveal>
+                    Featured <span class="text-gradient-gold">Cakes</span>
+                </h2>
             </div>
-            <div class="text-center p-6">
-                <div class="text-5xl mb-4">💝</div>
-                <h3 class="text-xl font-semibold mb-2">Made with Love</h3>
-                <p class="text-gray-600">Every cake is baked with care and attention to detail</p>
-            </div>
-            <div class="text-center p-6">
-                <div class="text-5xl mb-4">🚚</div>
-                <h3 class="text-xl font-semibold mb-2">Easy Ordering</h3>
-                <p class="text-gray-600">Order online and confirm delivery via WhatsApp</p>
+            <div class="flex gap-3" data-reveal>
+                <button class="carousel-arrow" onclick="scrollCarousel(-1)" aria-label="Scroll left">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button class="carousel-arrow" onclick="scrollCarousel(1)" aria-label="Scroll right">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- Featured Products -->
-<section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Our Delicious Cakes</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% if featured_products %}
+        <div id="featured-carousel" class="carousel">
             {% for product in featured_products %}
-            <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
-                {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-64 object-cover">
-                {% else %}
-                <div class="w-full h-64 bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center">
-                    <span class="text-6xl">🎂</span>
+            <div class="card-futuristic w-80 md:w-96">
+                <div class="card-media">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                    <div class="placeholder-media"><span>🎂</span></div>
+                    {% endif %}
+                    <span class="card-badge">{{ product.get_category_display }}</span>
+                    {% if product.is_featured %}
+                    <span class="card-badge card-badge-feature">★ Featured</span>
+                    {% endif %}
                 </div>
-                {% endif %}
-
                 <div class="p-6">
-                    <div class="text-sm text-pink-600 font-semibold mb-2">{{ product.get_category_display }}</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ product.name }}</h3>
-                    <p class="text-gray-600 mb-4">{{ product.description|truncatewords:15 }}</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-2xl font-bold text-pink-600">₦{{ product.base_price }}</span>
+                    <h3 class="font-display text-xl text-white mb-2">{{ product.name }}</h3>
+                    <p class="text-muted text-sm mb-4">{{ product.description|truncatewords:15 }}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-gradient-gold">₦{{ product.base_price }}</span>
                         <a href="{% url 'product_detail' product.id %}"
-                            class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition">
-                            Order Now
-                        </a>
+                            class="btn-neon !px-5 !py-2.5 !text-sm">Order Now</a>
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
+        {% else %}
+        <div class="glass p-12 text-center">
+            <p class="text-muted text-lg">Cakes are coming soon. Check back shortly!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
 
-        <div class="text-center mt-12">
-            <a href="{% url 'product_list' %}"
-                class="bg-pink-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-pink-700 transition inline-block">
-                View All Cakes
+<!-- ===== FLAVORS ===== -->
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="eyebrow" data-reveal>Pick Your Flavor</span>
+            <h2 class="font-display text-4xl md:text-5xl text-white mt-4" data-reveal>
+                Available <span class="text-gradient">Flavors</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for flavor in flavors %}
+            <div class="glass p-8 text-center ring-glow" data-reveal>
+                <div class="text-5xl mb-4">🍦</div>
+                <h3 class="font-display text-2xl text-white mb-2">{{ flavor }}</h3>
+                <p class="text-muted text-sm">Comes in every cake, made fresh to order.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass p-10 md:p-16 text-center ring-glow relative overflow-hidden" data-reveal>
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-50"
+                style="background: radial-gradient(circle, rgba(255,46,154,.45), transparent 70%); filter: blur(50px);"></div>
+            <h2 class="font-display text-4xl md:text-6xl text-white font-bold mb-6">
+                Ready to Order Your <span class="text-gradient">Perfect Cake?</span>
+            </h2>
+            <p class="text-lg text-muted mb-10 max-w-2xl mx-auto">
+                Browse our selection and place your order today. We'll confirm via WhatsApp.
+            </p>
+            <a href="{% url 'product_list' %}" class="btn-neon text-lg !px-10 !py-4">
+                Start Your Order
             </a>
         </div>
     </div>
 </section>
 
-<!-- Flavors Section -->
-<section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Available Flavors</h2>
+{% endblock %}
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="text-center p-8 bg-gradient-to-br from-red-50 to-red-100 rounded-lg">
-                <div class="text-5xl mb-4">❤️</div>
-                <h3 class="text-2xl font-bold mb-2">Red Velvet</h3>
-                <p class="text-gray-700">Rich, smooth, and irresistibly delicious</p>
-            </div>
-            <div class="text-center p-8 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg">
-                <div class="text-5xl mb-4">🍦</div>
-                <h3 class="text-2xl font-bold mb-2">Vanilla</h3>
-                <p class="text-gray-700">Classic flavor that never goes out of style</p>
-            </div>
-            <div class="text-center p-8 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg">
-                <div class="text-5xl mb-4">🍫</div>
-                <h3 class="text-2xl font-bold mb-2">Chocolate</h3>
-                <p class="text-gray-700">Deep, rich chocolate for true chocolate lovers</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-16 bg-pink-600 text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-4xl font-bold mb-6">Ready to Order Your Perfect Cake?</h2>
-        <p class="text-xl mb-8">Browse our selection and place your order today. We'll confirm via WhatsApp!</p>
-        <a href="{% url 'product_list' %}"
-            class="bg-white text-pink-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition inline-block shadow-lg">
-            Start Your Order
-        </a>
-    </div>
-</section>
+{% block extra_js %}
+<script>
+    function scrollCarousel(dir) {
+        const el = document.getElementById('featured-carousel');
+        if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: 'smooth' });
+    }
+</script>
 {% endblock %}

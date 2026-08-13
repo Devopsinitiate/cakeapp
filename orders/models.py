@@ -3,7 +3,8 @@ from products.models import Product, Flavor
 
 class Order(models.Model):
     STATUS_CHOICES = [
-        ('pending', 'Pending'),
+        ('pending', 'Awaiting Payment'),
+        ('paid', 'Payment Confirmed'),
         ('processing', 'Processing'),
         ('completed', 'Completed'),
         ('cancelled', 'Cancelled'),

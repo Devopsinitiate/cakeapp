@@ -66,43 +66,55 @@ def create_order(request):
 
 def order_whatsapp(request, order_id):
     order = get_object_or_404(Order, id=order_id)
-    
-    # Build WhatsApp message
+
+    # Payment account details to display to the customer
+    payment_info = {
+        'bank_name': getattr(settings, 'PAYMENT_BANK_NAME', ''),
+        'account_name': getattr(settings, 'PAYMENT_ACCOUNT_NAME', ''),
+        'account_number': getattr(settings, 'PAYMENT_ACCOUNT_NUMBER', ''),
+        'amount': order.get_total(),
+    }
+
+    # Build WhatsApp message to notify / confirm payment for the order
     message = f"Hello Mena's Cakes 👋\n\n"
-    message += f"New Order Details:\n"
-    message += f"Order #: {order.id}\n\n"
-    
+    message += f"I just placed Order #{order.id} for ₦{order.get_total()}.\n"
+    message += f"I wish to complete my payment.\n\n"
+    message += f"Order Details:\n"
+    message += f"Order #: {order.id}\n"
+    message += f"Amount: ₦{order.get_total()}\n\n"
+
     for item in order.items.all():
-        message += f"- Product: {item.product.name}\n"
+        message += f"- {item.product.name}\n"
         message += f"  Flavor: {item.flavor.name}\n"
         if item.size:
             message += f"  Size: {item.size}\n"
-        message += f"  Quantity: {item.quantity}\n"
-        message += f"  Price: ₦{item.price}\n"
+        message += f"  Qty: {item.quantity} × ₦{item.price}\n"
         if item.special_instructions:
-            message += f"  Instructions: {item.special_instructions}\n"
+            message += f"  Note: {item.special_instructions}\n"
         message += "\n"
-    
-    message += f"Total: ₦{order.get_total()}\n\n"
-    message += f"Customer Name: {order.customer_name}\n"
+
+    message += f"Delivery Name: {order.customer_name}\n"
     message += f"Phone: {order.phone_number}\n"
     message += f"Delivery Address: {order.address}\n"
     message += f"Delivery Date: {order.delivery_date.strftime('%d %b %Y')}\n"
-    
+
     if order.notes:
         message += f"\nSpecial Instructions:\n{order.notes}\n"
-    
+
+    message += f"\nI have paid the amount. Please confirm my payment."
+
     # Encode message for URL
     encoded_message = urllib.parse.quote(message)
     # Sanitize WhatsApp number (remove +, spaces, etc. as per wa.me docs)
     raw_number = getattr(settings, 'WHATSAPP_BUSINESS_NUMBER', '')
     clean_number = ''.join(filter(str.isdigit, str(raw_number)))
-    
+
     whatsapp_url = f"https://wa.me/{clean_number}?text={encoded_message}"
-    
+
     return render(request, 'orders/order_whatsapp.html', {
         'order': order,
-        'whatsapp_url': whatsapp_url
+        'whatsapp_url': whatsapp_url,
+        'payment': payment_info,
     })
 
 def add_to_cart(request, product_id):

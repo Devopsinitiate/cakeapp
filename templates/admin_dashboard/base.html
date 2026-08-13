@@ -90,6 +90,12 @@
                     <span>Flavors</span>
                 </a>
 
+                <a href="{% url 'admin_dashboard:hero_list' %}"
+                    class="sidebar-link flex items-center px-4 py-3 mb-2 rounded-lg transition {% if 'hero' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="text-xl mr-3">🖼</span>
+                    <span>Hero Banner</span>
+                </a>
+
                 <a href="{% url 'admin_dashboard:order_list' %}"
                     class="sidebar-link flex items-center px-4 py-3 mb-2 rounded-lg transition {% if 'order' in request.resolver_match.url_name %}active{% endif %}">
                     <span class="text-xl mr-3">📦</span>

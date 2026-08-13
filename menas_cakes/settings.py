@@ -1,24 +1,33 @@
 import os
 from pathlib import Path
 
+import environ
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from the .env file
+env = environ.Env(
+    DEBUG=(bool, False),
+    SECRET_KEY=(str, 'django-insecure-9n0yF8Qu-DEV_PLACEHOLDER.change-me'),
+    ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1']),
+)
+environ.Env.read_env(BASE_DIR / '.env')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-j9g2z0&e!3($p%5+09y*vnk%ik7xsowztx)4(@aew%h26ioh$*')
+SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
+DEBUG = env('DEBUG')
 
 # Configure allowed hosts
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = env('ALLOWED_HOSTS')
 
 # Add extra ngrok domain if specifically configured
-ngrok_domain = os.getenv('NGROK_DOMAIN', '').strip()
+ngrok_domain = os.getenv('NGROK_DOMAIN', env('NGROK_DOMAIN', default='')).strip()
 if ngrok_domain:
     # Remove protocol if present
     clean_domain = ngrok_domain.replace('https://', '').replace('http://', '').replace('/', '')
@@ -53,6 +62,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -131,6 +141,15 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -139,7 +158,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # WhatsApp Configuration
-WHATSAPP_BUSINESS_NUMBER = os.getenv('WHATSAPP_BUSINESS_NUMBER', '+2348024556963')
+WHATSAPP_BUSINESS_NUMBER = env('WHATSAPP_BUSINESS_NUMBER', default='')
+
+# Payment Account Information (displayed on the order confirmation page)
+PAYMENT_BANK_NAME = env('PAYMENT_BANK_NAME', default='')
+PAYMENT_ACCOUNT_NAME = env('PAYMENT_ACCOUNT_NAME', default='')
+PAYMENT_ACCOUNT_NUMBER = env('PAYMENT_ACCOUNT_NUMBER', default='')
 
 # Authentication URLs
 LOGIN_URL = 'admin_dashboard:login'

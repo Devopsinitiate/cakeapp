@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120a22"/>
+      <stop offset="0.5" stop-color="#1a0f30"/>
+      <stop offset="1" stop-color="#0d0716"/>
+    </linearGradient>
+    <radialGradient id="glowPink" cx="0.7" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#ff2e9a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff2e9a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0.2" cy="0.8" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cakeFrost" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd7ee"/>
+      <stop offset="1" stop-color="#f8a8d8"/>
+    </linearGradient>
+    <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b7d7"/>
+      <stop offset="1" stop-color="#c78bb6"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="900" fill="url(#bg)"/>
+  <rect width="1920" height="900" fill="url(#glowPink)" opacity="0.8"/>
+  <rect width="1920" height="900" fill="url(#glowViolet)" opacity="0.9"/>
+
+  <!-- sparkles -->
+  <g fill="#f5c26b" opacity="0.9">
+    <circle cx="260" cy="180" r="4"/>
+    <circle cx="380" cy="120" r="2.5"/>
+    <circle cx="1500" cy="160" r="3.5"/>
+    <circle cx="1660" cy="240" r="2"/>
+    <circle cx="1180" cy="110" r="2.5"/>
+    <circle cx="500" cy="720" r="3"/>
+    <circle cx="1720" cy="680" r="3.5"/>
+    <circle cx="240" cy="560" r="2.5"/>
+  </g>
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="300" cy="260" r="1.8"/>
+    <circle cx="1240" cy="200" r="1.8"/>
+    <circle cx="1580" cy="420" r="1.8"/>
+    <circle cx="420" cy="640" r="1.6"/>
+  </g>
+
+  <!-- cupcake illustration -->
+  <g transform="translate(1400,470)">
+    <ellipse cx="60" cy="60" rx="300" ry="70" fill="#000" opacity="0.3" filter="url(#soft)"/>
+    <!-- wrapper -->
+    <path d="M-118 60 C-100 20 -40 -10 60 -10 C160 -10 220 20 238 60 L210 70 C180 40 130 20 60 20 C-10 20 -60 40 -90 70 Z" fill="#6d3fa8"/>
+    <path d="M-118 60 L-90 70 L210 70 L238 60 Z" fill="#52308c"/>
+    <path d="M-60 40 L-30 70 M60 30 L60 70 M180 40 L150 70" stroke="#a370d6" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- cake body -->
+    <path d="M-100 -40 C-100 -80 -40 -100 60 -100 C160 -100 220 -80 220 -40 L220 -8 C220 10 160 22 60 22 C-40 22 -100 10 -100 -8 Z" fill="url(#cakeBody)"/>
+    <!-- frosting -->
+    <path d="M-108 -55 C-108 -95 -30 -112 60 -112 C150 -112 228 -95 228 -55 C228 -20 190 -10 60 -10 C-70 -10 -108 -20 -108 -55 Z" fill="url(#cakeFrost)"/>
+    <path d="M-90 -70 C-70 -90 -30 -100 8 -98 C20 -120 80 -120 96 -98 C140 -102 180 -90 196 -70 C150 -86 80 -88 50 -78 C20 -60 -40 -52 -90 -70 Z" fill="#ffffff" opacity="0.85"/>
+    <circle cx="30" cy="-40" r="10" fill="#ff2e9a"><animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="-60" r="8" fill="#f5c26b"><animate attributeName="r" values="8;10;8" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="140" cy="-44" r="9" fill="#8b5cf6"><animate attributeName="r" values="9;11;9" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="-30" cy="-50" r="7" fill="#ffffff" opacity="0.9"/>
+    <!-- cherry on top -->
+    <circle cx="60" cy="-128" r="16" fill="#ff2e9a"/>
+    <circle cx="52" cy="-134" r="5" fill="#ffffff" opacity="0.6"/>
+    <path d="M60 -142 C60 -158 66 -168 78 -170" stroke="#3b1f2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- dessert plate -->
+  <g transform="translate(760,600)" opacity="0.7">
+    <ellipse cx="0" cy="0" rx="210" ry="40" fill="#1a1030" stroke="#3a2a55" stroke-width="3"/>
+    <ellipse cx="0" cy="-8" rx="150" ry="26" fill="#241640"/>
+    <circle cx="200" cy="-4" r="6" fill="#f5c26b" opacity="0.8"/>
+    <path d="M-120 -8 Q-60 -60 30 -66 Q120 -72 170 -20" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- sweeping light ribbons -->
+  <g opacity="0.25">
+    <path d="M-100 300 C 400 180 700 420 1000 300 C 1300 180 1600 380 2000 260" stroke="url(#bgGrad)" stroke-width="60" fill="none"/>
+  </g>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff2e9a" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#ff2e9a"/>
+    <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+  </linearGradient>
+</svg>

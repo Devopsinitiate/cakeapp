@@ -5,7 +5,8 @@ from django.core.paginator import Paginator
 from products.models import Product, Flavor
 from orders.models import Order, OrderItem
 from .decorators import staff_required
-from .forms import ProductForm, FlavorForm
+from .forms import ProductForm, FlavorForm, HeroBannerForm
+from core.models import HeroBanner
 
 
 @staff_required
@@ -194,6 +195,75 @@ def flavor_delete(request, pk):
 
 
 @staff_required
+def hero_list(request):
+    """List all hero banners"""
+    banners = HeroBanner.objects.all()
+    context = {'banners': banners}
+    return render(request, 'admin_dashboard/hero_list.html', context)
+
+
+@staff_required
+def hero_create(request):
+    """Create a new hero banner"""
+    if request.method == 'POST':
+        form = HeroBannerForm(request.POST, request.FILES)
+        if form.is_valid():
+            banner = form.save()
+            messages.success(request, f'Hero banner "{banner.headline}" created successfully!')
+            return redirect('admin_dashboard:hero_list')
+    else:
+        form = HeroBannerForm()
+
+    context = {'form': form, 'action': 'Create'}
+    return render(request, 'admin_dashboard/hero_form.html', context)
+
+
+@staff_required
+def hero_edit(request, pk):
+    """Edit an existing hero banner"""
+    banner = get_object_or_404(HeroBanner, pk=pk)
+
+    if request.method == 'POST':
+        form = HeroBannerForm(request.POST, request.FILES, instance=banner)
+        if form.is_valid():
+            banner = form.save()
+            messages.success(request, f'Hero banner "{banner.headline}" updated successfully!')
+            return redirect('admin_dashboard:hero_list')
+    else:
+        form = HeroBannerForm(instance=banner)
+
+    context = {'form': form, 'action': 'Edit', 'banner': banner}
+    return render(request, 'admin_dashboard/hero_form.html', context)
+
+
+@staff_required
+def hero_delete(request, pk):
+    """Delete a hero banner"""
+    banner = get_object_or_404(HeroBanner, pk=pk)
+
+    if request.method == 'POST':
+        headline = banner.headline
+        banner.delete()
+        messages.success(request, f'Hero banner "{headline}" deleted successfully!')
+        return redirect('admin_dashboard:hero_list')
+
+    context = {'banner': banner}
+    return render(request, 'admin_dashboard/hero_delete_confirm.html', context)
+
+
+@staff_required
+def hero_toggle_active(request, pk):
+    """Toggle hero banner active status"""
+    banner = get_object_or_404(HeroBanner, pk=pk)
+    banner.is_active = not banner.is_active
+    banner.save()
+
+    status = 'activated' if banner.is_active else 'deactivated'
+    messages.success(request, f'Hero banner "{banner.headline}" {status} successfully!')
+    return redirect('admin_dashboard:hero_list')
+
+
+@staff_required
 def order_list(request):
     """List all orders with filters"""
     orders = Order.objects.all()
@@ -226,6 +296,19 @@ def order_list(request):
         'date_to': date_to,
     }
     return render(request, 'admin_dashboard/order_list.html', context)
+
+
+@staff_required
+def order_approve_payment(request, pk):
+    """Approve an order's payment after confirming the transfer"""
+    order = get_object_or_404(Order, pk=pk)
+    if order.status == 'pending':
+        order.status = 'paid'
+        order.save()
+        messages.success(request, f'Order #{order.id} payment approved! Status set to "Payment Confirmed".')
+    else:
+        messages.warning(request, f'Order #{order.id} does not need payment approval (current status: {order.get_status_display()}).')
+    return redirect('admin_dashboard:order_detail', pk=pk)
 
 
 @staff_required
