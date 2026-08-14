@@ -301,8 +301,34 @@ img { max-width: 100%; display: block; }
 .dk-field::placeholder { color: rgba(162, 147, 196, 0.6); }
 .dk-field:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 46, 154, 0.15); }
 textarea.dk-field { min-height: 110px; resize: vertical; }
-select.dk-field { appearance: none; -webkit-appearance: none; }
 input[type="date"].dk-field::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
+
+/* Select dropdowns: keep the native arrow hidden but draw a visible chevron
+   so the field clearly reads as a dropdown on the dark theme */
+select.dk-field, .dk-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4eeff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.05em;
+    padding-right: 2.9rem;
+    cursor: pointer;
+}
+select.dk-field option, .dk-form select option {
+    background: var(--surface-solid);
+    color: var(--text);
+}
+select.dk-field option:disabled, select.dk-field option[disabled] {
+    color: var(--muted);
+}
+select.dk-field:invalid, .dk-form select:invalid {
+    color: var(--muted);
+}
+select.dk-field:valid, .dk-form select:valid {
+    color: var(--text);
+}
 
 .dk-label { display: block; font-family: var(--ff-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
 
